@@ -1,0 +1,181 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && request.auth.token.email == 'huybaong161011@gmail.com';
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['userId', 'displayName', 'gradeLevel', 'schoolName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'displayName', 'gradeLevel', 'schoolName', 'createdAt', 'updatedAt'])
+        && data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.gradeLevel in ['10', '11', '12', 'khac']
+        && data.schoolName is string && data.schoolName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuizAttempt(data) {
+      return data.keys().hasAll(['ownerId', 'mode', 'topic', 'score', 'totalQuestions', 'percentage', 'durationSeconds', 'topicBreakdown', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'mode', 'topic', 'score', 'totalQuestions', 'percentage', 'durationSeconds', 'topicBreakdown', 'createdAt'])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.mode in ['quick', 'full', 'topic']
+        && data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 80
+        && data.score is int && data.score >= 0 && data.score <= 50
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 50
+        && data.score <= data.totalQuestions
+        && data.percentage is int && data.percentage >= 0 && data.percentage <= 100
+        && data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 14400
+        && data.topicBreakdown is map && data.topicBreakdown.size() <= 10
+        && data.createdAt is timestamp;
+    }
+
+    function isValidNewsCheckAttempt(data) {
+      return data.keys().hasAll(['ownerId', 'caseId', 'selectedVerdict', 'correctVerdict', 'isCorrect', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'caseId', 'selectedVerdict', 'correctVerdict', 'isCorrect', 'createdAt'])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.caseId is string && data.caseId.size() >= 1 && data.caseId.size() <= 64 && data.caseId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.selectedVerdict in ['true', 'fake', 'unverified']
+        && data.correctVerdict in ['true', 'fake', 'unverified']
+        && data.isCorrect is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAiAnalysis(data) {
+      return data.keys().hasAll(['ownerId', 'contentPreview', 'sourceInput', 'verdictCode', 'verdictLabel', 'summary', 'analysisPayload', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'contentPreview', 'sourceInput', 'verdictCode', 'verdictLabel', 'summary', 'analysisPayload', 'createdAt'])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.contentPreview is string && data.contentPreview.size() >= 1 && data.contentPreview.size() <= 240
+        && data.sourceInput is string && data.sourceInput.size() <= 300
+        && data.verdictCode in ['likely_reliable', 'needs_verification', 'high_risk_misleading']
+        && data.verdictLabel is string && data.verdictLabel.size() >= 1 && data.verdictLabel.size() <= 120
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 1200
+        && data.analysisPayload is map && data.analysisPayload.size() <= 20
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSurveyResponse(data) {
+      return data.keys().hasAll([
+          'ownerId', 'gradeLevel', 'dailySocialHours', 'checkFrequency',
+          'confidenceLevel', 'encounteredFakeNews', 'sharedBeforeChecking',
+          'platforms', 'habits', 'biggestChallenge', 'suggestions',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'gradeLevel', 'dailySocialHours', 'checkFrequency',
+          'confidenceLevel', 'encounteredFakeNews', 'sharedBeforeChecking',
+          'platforms', 'habits', 'biggestChallenge', 'suggestions',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.gradeLevel in ['10', '11', '12']
+        && data.dailySocialHours in ['under_1h', '1_to_3h', '3_to_5h', 'over_5h']
+        && data.checkFrequency in ['always', 'often', 'sometimes', 'rarely', 'never']
+        && data.confidenceLevel is int && data.confidenceLevel >= 1 && data.confidenceLevel <= 5
+        && data.encounteredFakeNews in ['yes', 'unsure', 'no']
+        && data.sharedBeforeChecking in ['never', 'once_twice', 'sometimes', 'frequently']
+        && data.platforms is list && data.platforms.size() >= 1 && data.platforms.size() <= 8 && data.platforms[0] is string
+        && data.habits is list && data.habits.size() >= 1 && data.habits.size() <= 10 && data.habits[0] is string
+        && data.biggestChallenge is string && data.biggestChallenge.size() >= 1 && data.biggestChallenge.size() <= 200
+        && data.suggestions is string && data.suggestions.size() <= 600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'gradeLevel', 'schoolName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /quizAttempts/{attemptId} {
+      allow get: if isValidId(attemptId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerified() && isValidId(attemptId)
+        && isValidQuizAttempt(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(attemptId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /newsCheckAttempts/{attemptId} {
+      allow get: if isValidId(attemptId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerified() && isValidId(attemptId)
+        && isValidNewsCheckAttempt(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(attemptId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /aiAnalyses/{analysisId} {
+      allow get: if isValidId(analysisId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isVerified() && isValidId(analysisId)
+        && isValidAiAnalysis(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(analysisId) && existing().ownerId == request.auth.uid;
+    }
+
+    match /surveyResponses/{responseId} {
+      allow get: if isValidId(responseId) && (isOwner(responseId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() && isValidId(responseId) && isOwner(responseId)
+        && isValidSurveyResponse(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(responseId) && isOwner(responseId)
+        && isValidSurveyResponse(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'gradeLevel', 'dailySocialHours', 'checkFrequency', 'confidenceLevel',
+          'encounteredFakeNews', 'sharedBeforeChecking', 'platforms', 'habits',
+          'biggestChallenge', 'suggestions', 'updatedAt'
+        ]);
+      allow delete: if isVerified() && isValidId(responseId) && (isOwner(responseId) || isAdmin());
+    }
+  }
+}

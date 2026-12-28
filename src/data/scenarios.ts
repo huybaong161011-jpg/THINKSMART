@@ -1,0 +1,378 @@
+import { type StudentScenario } from '../types';
+
+export const STUDENT_SCENARIOS: StudentScenario[] = [
+  {
+    id: 'sc-01-lo-de-thi',
+    category: 'Học đường',
+    title: 'Tin nhắn rao bán "đề thi thật 100%" trước ngày kiểm tra',
+    channel: 'Nhóm chat ôn thi trực tuyến',
+    situation:
+      'Tối trước kỳ kiểm tra học kỳ, một tài khoản lạ nhắn vào nhóm ôn thi rằng họ có ảnh chụp đề chính thức và sẵn sàng gửi cho ai chuyển khoản 100.000đ.',
+    quotedPost: 'Mình có đề Toán chuẩn trường sở ra ngày mai. Chuyển nhanh 100k nhận file PDF liền tay, không bao giờ lỗ!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Chuyển tiền mua thử để đỡ lo lắng trước giờ thi',
+        outcomeType: 'risky',
+        outcomeTitle: 'Rủi ro mất tiền và vi phạm quy chế',
+        feedback: 'Đa số trường hợp là lừa đảo chiếm đoạt tiền. Nếu thực sự có đề lộ, việc mua bán còn vi phạm nghiêm trọng kỷ luật học đường và pháp luật.',
+      },
+      {
+        id: 'c2',
+        label: 'Từ chối, cảnh báo ngắn gọn nhóm bạn và báo quản trị viên/thầy cô',
+        outcomeType: 'best',
+        outcomeTitle: 'Lựa chọn tỉnh táo và có trách nhiệm',
+        feedback: 'Bạn bảo vệ được bản thân lẫn bạn bè khỏi bẫy lừa đảo, đồng thời giữ sự công bằng cho kỳ thi.',
+      },
+      {
+        id: 'c3',
+        label: 'Hỏi xin họ chụp thử 1 câu rồi mới quyết định',
+        outcomeType: 'partial',
+        outcomeTitle: 'Vẫn tiềm ẩn rủi ro bị dẫn dụ',
+        feedback: 'Kẻ lừa đảo có thể lấy đề ôn tập cũ chụp gửi để tạo lòng tin. Tiếp tục trao đổi dễ khiến bạn bị cuốn theo.',
+      },
+    ],
+    keyTakeaway: 'Đánh vào áp lực thi cử là chiêu lừa đảo rất phổ biến. Không giao dịch tiền bạc với tài khoản ẩn danh và luôn giữ trung thực trong thi cử.',
+    verifySteps: [
+      'Nhớ lại quy trình bảo mật đề thi của nhà trường.',
+      'Chặn và báo cáo tài khoản lạ trong nhóm học tập.',
+      'Tập trung ôn lại các dạng bài cơ bản đã được thầy cô hướng dẫn.',
+    ],
+  },
+  {
+    id: 'sc-02-hoc-bong-ao',
+    category: 'An toàn mạng',
+    title: 'Học bổng du học 100% yêu cầu phí giữ chỗ trong đêm',
+    channel: 'Fanpage quảng cáo trên mạng xã hội',
+    situation:
+      'Một fanpage mới lập gửi tin nhắn chúc mừng bạn đã lọt vòng xét tuyển học bổng quốc tế dù bạn chưa từng nộp hồ sơ, kèm yêu cầu đóng phí hồ sơ gấp.',
+    quotedPost: 'Chúc mừng em! Chỉ còn 2 giờ để xác nhận học bổng 100%. Chuyển phí xử lý 1.500.000đ để giữ suất nhé!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Vội mượn tiền phụ huynh chuyển ngay kẻo lỡ cơ hội',
+        outcomeType: 'risky',
+        outcomeTitle: 'Dễ trở thành nạn nhân lừa đảo tài chính',
+        feedback: 'Không có chương trình học bổng uy tín nào tự chọn người chưa từng nộp đơn rồi thu phí chuyển khoản gấp trong vài giờ.',
+      },
+      {
+        id: 'c2',
+        label: 'Tìm kiếm tên chương trình trên Google và trao đổi với thầy cô/phụ huynh',
+        outcomeType: 'best',
+        outcomeTitle: 'Cách kiểm chứng chuẩn xác',
+        feedback: 'Đọc ngang sang website chính thức của trường/Đại sứ quán sẽ lập tức giúp bạn nhận ra chiêu mạo danh.',
+      },
+      {
+        id: 'c3',
+        label: 'Bình luận số điện thoại dưới bài đăng để họ gọi tư vấn thêm',
+        outcomeType: 'partial',
+        outcomeTitle: 'Dễ bị lộ thông tin cá nhân',
+        feedback: 'Để lại số điện thoại công khai có thể khiến bạn liên tục nhận cuộc gọi rác hoặc tin nhắn lừa đảo khác.',
+      },
+    ],
+    keyTakeaway: 'Cơ hội quá tốt đi kèm hạn chót gấp gáp và phí chuyển khoản cá nhân là 3 dấu hiệu đỏ rõ ràng của lừa đảo trực tuyến.',
+    verifySteps: [
+      'Kiểm tra lại xem bạn có thực sự nộp hồ sơ hay không.',
+      'Tìm thông tin học bổng trên trang chính thức (.edu, .gov) hoặc hỏi giáo viên.',
+      'Không cung cấp CCCD, ảnh thẻ ngân hàng hay mã OTP.',
+    ],
+  },
+  {
+    id: 'sc-03-video-cat-ghep',
+    category: 'Học đường',
+    title: 'Đoạn clip 15 giây cắt ghép lời thầy cô trên TikTok',
+    channel: 'Video ngắn xu hướng',
+    situation:
+      'Bạn lướt thấy một đoạn video rất ngắn ghi cảnh một giáo viên nói câu nghe có vẻ gay gắt, thu hút hàng trăm bình luận chỉ trích dù chưa ai biết đầu đuôi.',
+    quotedPost: 'Xem thầy nói gì với học sinh kìa! Mọi người vào chia sẻ cho trường xử lý ngay!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Để lại bình luận bức xúc ngay vì nghe câu nói đó khó chịu',
+        outcomeType: 'risky',
+        outcomeTitle: 'Rơi vào bẫy phản ứng vội trước video cắt ngữ cảnh',
+        feedback: 'Chỉ 15 giây không thể cho thấy bối cảnh trước và sau. Bình luận quy chụp dễ gây tổn hại oan cho người trong cuộc.',
+      },
+      {
+        id: 'c2',
+        label: 'Không tham gia công kích; tìm xem có bản video đầy đủ hoặc thông tin xác nhận chính thức không',
+        outcomeType: 'best',
+        outcomeTitle: 'Giữ cái đầu lạnh và công bằng',
+        feedback: 'Luôn kiểm tra ngữ cảnh đầy đủ trước khi đưa ra đánh giá về một sự việc liên quan đến con người.',
+      },
+      {
+        id: 'c3',
+        label: 'Gửi riêng cho vài người bạn để đoán xem thầy nói gì',
+        outcomeType: 'partial',
+        outcomeTitle: 'Vẫn tiếp tay lan truyền nội dung chưa kiểm chứng',
+        feedback: 'Dù gửi riêng, suy đoán thiếu căn cứ vẫn dễ biến thành tin đồn lan rộng trong trường.',
+      },
+    ],
+    keyTakeaway: 'Một đoạn clip ngắn có thể làm thay đổi hoàn toàn ý nghĩa câu nói gốc. Đừng phán xét khi chưa xem trọn vẹn ngữ cảnh.',
+    verifySteps: [
+      'Tìm nguồn đăng video gốc và bản quay đầy đủ (nếu có).',
+      'Quan sát xem hình ảnh/giọng nói có dấu hiệu cắt ghép hoặc lồng tiếng AI không.',
+      'Chờ thông tin khách quan từ nhà trường hoặc cơ quan có trách nhiệm.',
+    ],
+  },
+  {
+    id: 'sc-04-meo-chua-can',
+    category: 'Sức khỏe',
+    title: 'Mẹo chữa khỏi cận thị hoàn toàn bằng nước ép trong 1 tuần',
+    channel: 'Bài đăng chia sẻ sức khỏe',
+    situation:
+      'Một bài viết lan truyền trong hội phụ huynh và học sinh khẳng định chỉ cần uống nước ép đặc biệt mỗi sáng trong 7 ngày là bỏ được kính cận.',
+    quotedPost: 'Bỏ kính ngay đừng đeo kẻo tăng độ! Công thức nước ép nhà bếp giúp sáng mắt tự nhiên 100%!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Tháo kính ra và làm theo ngay để đỡ phải đi khám mắt',
+        outcomeType: 'risky',
+        outcomeTitle: 'Có thể làm mắt mỏi và tăng độ nhanh hơn',
+        feedback: 'Chưa có bằng chứng y học nào cho thấy nước ép có thể đảo ngược độ cận. Tự ý bỏ kính có thể gây hại thị lực.',
+      },
+      {
+        id: 'c2',
+        label: 'Kiểm chứng thông tin trên trang y tế uy tín và hỏi ý kiến bác sĩ nhãn khoa',
+        outcomeType: 'best',
+        outcomeTitle: 'Ứng xử khoa học với sức khỏe bản thân',
+        feedback: 'Thực phẩm tốt cho mắt chỉ hỗ trợ dinh dưỡng, không thay thế kính thuốc hoặc chỉ định của bác sĩ.',
+      },
+      {
+        id: 'c3',
+        label: 'Chụp gửi cho mẹ xem có nên mua nguyên liệu thử không',
+        outcomeType: 'partial',
+        outcomeTitle: 'Cần kèm lưu ý nghi ngờ khi chia sẻ',
+        feedback: 'Nếu gửi mà không ghi rõ đây là thông tin cần kiểm chứng, người thân có thể tin nhầm và làm theo.',
+      },
+    ],
+    keyTakeaway: 'Các bài khuyên sức khỏe cam kết "chữa khỏi 100%" mà thiếu nguồn y khoa là dấu hiệu cảnh báo rất rõ ràng.',
+    verifySteps: [
+      'Tra cứu hướng dẫn chăm sóc mắt trên cổng thông tin Bộ Y tế hoặc bệnh viện mắt uy tín.',
+      'Kiểm tra xem người đăng bài có đang bán sản phẩm/khóa học đi kèm không.',
+    ],
+  },
+  {
+    id: 'sc-05-thong-bao-nghi-hoc',
+    category: 'Học đường',
+    title: 'Ảnh chụp thông báo "nghỉ học toàn tỉnh vì bão" không rõ dấu đỏ',
+    channel: 'Nhóm bạn thân lúc 22h30',
+    situation:
+      'Gần giờ đi ngủ, bạn nhận được ảnh chụp một tờ thông báo nghỉ học toàn tỉnh bị cắt xén phần tiêu đề và chữ ký, không thấy đăng trên nhóm chính thức của lớp.',
+    quotedPost: 'Sáng mai nghỉ hết nha tụi bây ơi, có công văn đây rồi!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Tắt báo thức sáng hôm sau vì tin chắc được nghỉ',
+        outcomeType: 'risky',
+        outcomeTitle: 'Nguy cơ nghỉ học nhầm nếu ảnh bị chỉnh sửa hoặc là tin năm cũ',
+        feedback: 'Thông báo nghỉ học thường được chỉnh sửa ảnh rất dễ trong mùa mưa bão để trêu đùa hoặc câu tương tác.',
+      },
+      {
+        id: 'c2',
+        label: 'Kiểm tra nhóm Zalo/kênh chính thức của lớp, website trường hoặc trang Sở GD&ĐT',
+        outcomeType: 'best',
+        outcomeTitle: 'Xác minh nhanh và chính xác nhất',
+        feedback: 'Chỉ mất chưa đầy 2 phút kiểm tra kênh chính thức giúp bạn yên tâm mà không bị lỡ buổi học.',
+      },
+      {
+        id: 'c3',
+        label: 'Gửi tiếp sang nhóm lớp khác hỏi xem có thật không',
+        outcomeType: 'partial',
+        outcomeTitle: 'Dễ làm tin đồn lan nhanh hơn',
+        feedback: 'Tốt hơn hết là kiểm tra nguồn gốc trước hoặc nhắn hỏi trực tiếp giáo viên/cán bộ lớp.',
+      },
+    ],
+    keyTakeaway: 'Ảnh chụp văn bản cắt mất ngày tháng, số hiệu và con dấu không bao giờ là bằng chứng đáng tin cậy.',
+    verifySteps: [
+      'Xem thông báo trên kênh liên lạc chính thức của nhà trường hoặc giáo viên chủ nhiệm.',
+      'Tìm tiêu đề công văn trên website Sở GD&ĐT và báo chí địa phương.',
+    ],
+  },
+  {
+    id: 'sc-06-link-binh-chon',
+    category: 'An toàn mạng',
+    title: 'Nhờ bình chọn cuộc thi học sinh thanh lịch qua đường link lạ',
+    channel: 'Tin nhắn từ tài khoản bạn cũ',
+    situation:
+      'Một người bạn lâu ngày không liên lạc đột nhiên nhắn tin nhờ bạn nhấn vào đường link để bình chọn thi ảnh và yêu cầu đăng nhập tài khoản mạng xã hội.',
+    quotedPost: 'Bạn ơi vote giúp mình số báo danh 08 với, chỉ mất 10 giây đăng nhập là xong!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Đăng nhập ngay để ủng hộ bạn vì sợ bạn buồn',
+        outcomeType: 'risky',
+        outcomeTitle: 'Nguy cơ mất tài khoản mạng xã hội',
+        feedback: 'Đây là thủ đoạn đánh cắp tài khoản (phishing) rất phổ biến. Tài khoản người bạn kia có thể đã bị kẻ xấu chiếm quyền trước đó.',
+      },
+      {
+        id: 'c2',
+        label: 'Không nhấn link, gọi điện trực tiếp hoặc nhắn kênh khác hỏi xác nhận',
+        outcomeType: 'best',
+        outcomeTitle: 'Cách phòng chống lừa đảo chiếm tài khoản hiệu quả',
+        feedback: 'Xác minh qua một kênh liên lạc khác giúp phát hiện ngay liệu đó có phải bạn mình nhắn thật hay không.',
+      },
+      {
+        id: 'c3',
+        label: 'Bấm vào xem trước nhưng chưa nhập mật khẩu',
+        outcomeType: 'partial',
+        outcomeTitle: 'Hạn chế nhưng vẫn nên tránh mở đường link lạ',
+        feedback: 'Một số trang giả mạo chứa mã độc hoặc giao diện giống hệt trang đăng nhập thật khiến bạn dễ sơ suất.',
+      },
+    ],
+    keyTakeaway: 'Không bao giờ nhập mật khẩu hoặc mã OTP vào đường link gửi qua tin nhắn nhờ bình chọn.',
+    verifySteps: [
+      'Kiểm tra kỹ địa chỉ tên miền trước khi thao tác.',
+      'Liên hệ xác nhận trực tiếp bằng cuộc gọi thông thường.',
+      'Bật xác thực hai yếu tố (2FA) cho tài khoản cá nhân.',
+    ],
+  },
+  {
+    id: 'sc-07-tu-thien-anh-cu',
+    category: 'Đời sống',
+    title: 'Bài kêu gọi quyên góp dùng hình ảnh bệnh nhi từ năm trước',
+    channel: 'Bảng tin mạng xã hội',
+    situation:
+      'Một bài viết lấy nước mắt kể hoàn cảnh cháu bé cần tiền mổ gấp hôm nay. Khi kiểm tra kỹ, bạn thấy bình luận có người nghi đây là ảnh cũ đã được kêu gọi xong từ năm 2024.',
+    quotedPost: 'Thương tâm quá! Mỗi người 20k thôi cứu cháu với, chuyển vào STK cá nhân bên dưới!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Chuyển ngay vì số tiền nhỏ không đáng kể',
+        outcomeType: 'risky',
+        outcomeTitle: 'Vô tình tiếp tay cho hành vi lợi dụng lòng tốt',
+        feedback: 'Rất nhiều kẻ lừa đảo gom từng khoản nhỏ 20k–50k từ hàng nghìn người tốt bụng để trục lợi lớn.',
+      },
+      {
+        id: 'c2',
+        label: 'Dùng tìm kiếm ảnh ngược và kiểm tra nguồn chính thức từ bệnh viện/quỹ uy tín',
+        outcomeType: 'best',
+        outcomeTitle: 'Làm từ thiện bằng cả trái tim và lý trí',
+        feedback: 'Xác minh giúp khoản đóng góp của bạn đến đúng người thực sự cần giúp đỡ.',
+      },
+      {
+        id: 'c3',
+        label: 'Chỉ bấm chia sẻ chứ không chuyển tiền',
+        outcomeType: 'partial',
+        outcomeTitle: 'Vẫn có thể khiến bạn bè chuyển nhầm tiền',
+        feedback: 'Một lượt chia sẻ chưa xác minh vẫn góp phần lan rộng bài viết giả mạo đến người khác.',
+      },
+    ],
+    keyTakeaway: 'Khi gặp bài kêu gọi khẩn cấp, hãy kiểm tra ảnh ngược và ưu tiên ủng hộ qua kênh bệnh viện hoặc tổ chức từ thiện minh bạch.',
+    verifySteps: [
+      'Lưu/chụp ảnh tìm kiếm ngược trên Google Lens.',
+      'Kiểm tra xem có thông tin Phòng Công tác xã hội bệnh viện xác nhận hay không.',
+    ],
+  },
+  {
+    id: 'sc-08-tin-don-ai',
+    category: 'Khoa học - CN',
+    title: 'Tin đồn "AI sẽ xóa sổ toàn bộ ngành CNTT và giáo viên trong 1 năm"',
+    channel: 'Bài đăng gây hoang mang trên diễn đàn hướng nghiệp',
+    situation:
+      'Khi đang cân nhắc chọn khối thi và ngành học, bạn đọc một bài dài khẳng định sang năm AI thay thế hết lập trình viên lẫn giáo viên nên không cần học nữa.',
+    quotedPost: 'Thức tỉnh đi học sinh ơi! Học đại học ngành kỹ thuật bây giờ là tự đóng cửa tương lai!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Lo lắng và bỏ luôn môn mình yêu thích để chọn ngành theo tin đồn',
+        outcomeType: 'risky',
+        outcomeTitle: 'Quyết định tương lai dựa trên nội dung phóng đại',
+        feedback: 'Nội dung hướng nghiệp giật gân thường chỉ nêu một góc nhìn cực đoan để thu hút lượt xem.',
+      },
+      {
+        id: 'c2',
+        label: 'Tìm báo cáo thị trường lao động uy tín và hỏi thêm thầy cô/chuyên gia trong ngành',
+        outcomeType: 'best',
+        outcomeTitle: 'Tư duy hướng nghiệp đa chiều và thực tế',
+        feedback: 'Công nghệ thay đổi cách làm việc và đòi hỏi kỹ năng mới, nhưng hiếm khi "xóa sổ toàn bộ" một ngành lớn chỉ sau một năm.',
+      },
+      {
+        id: 'c3',
+        label: 'Đọc phần bình luận xem số đông nghĩ thế nào rồi làm theo',
+        outcomeType: 'partial',
+        outcomeTitle: 'Dễ bị ảnh hưởng bởi tâm lý đám đông',
+        feedback: 'Bình luận mạng xã hội thường bị chi phối bởi người bi quan nhất hoặc quảng cáo khóa học.',
+      },
+    ],
+    keyTakeaway: 'Khi đọc các dự báo cực đoan về tương lai, hãy luôn đối chiếu từ báo cáo chính thống và nhiều góc nhìn chuyên môn khác nhau.',
+    verifySteps: [
+      'Tìm báo cáo nhân lực từ Bộ LĐ-TB&XH, các trường đại học hoặc tổ chức nghiên cứu lớn.',
+      'Phân biệt giữa "thay đổi công cụ làm việc" và "biến mất hoàn toàn ngành nghề".',
+    ],
+  },
+  {
+    id: 'sc-09-viec-nhe-luong-cao',
+    category: 'An toàn mạng',
+    title: 'Tuyển cộng tác viên like bài kiếm 500.000đ/ngày cho học sinh',
+    channel: 'Tin nhắn tự động trên Zalo/Telegram',
+    situation:
+      'Một tài khoản tuyển "học sinh làm thêm tại nhà" chỉ cần thả tim video và làm nhiệm vụ đơn giản để nhận tiền hoa hồng cao ngay trong ngày.',
+    quotedPost: 'Không cần kinh nghiệm, mỗi ngày 30 phút kiếm 500k. Nhắn tin để nhận nhiệm vụ đầu tiên nhận ngay 50k!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Làm thử vì thấy nhiệm vụ đầu được trả thật 50k',
+        outcomeType: 'risky',
+        outcomeTitle: 'Dính bẫy "nhử mồi" lừa nạp tiền nhiệm vụ sau',
+        feedback: 'Kẻ lừa đảo cố tình trả thật số tiền nhỏ ban đầu để tạo lòng tin, sau đó dụ bạn nộp tiền ngày càng lớn để nhận hoa hồng rồi chiếm đoạt.',
+      },
+      {
+        id: 'c2',
+        label: 'Bỏ qua, chặn liên hệ và chia sẻ cảnh báo cho bạn cùng lớp',
+        outcomeType: 'best',
+        outcomeTitle: 'Chủ động phòng tránh bẫy việc nhẹ lương cao',
+        feedback: 'Mọi công việc trả công cao bất thường mà không cần kỹ năng đều là dấu hiệu cảnh báo lừa đảo.',
+      },
+      {
+        id: 'c3',
+        label: 'Hỏi họ xem có thể làm tiếp mà không bao giờ nạp tiền không',
+        outcomeType: 'partial',
+        outcomeTitle: 'Tốn thời gian và vẫn rủi ro lộ thông tin cá nhân',
+        feedback: 'Kịch bản luôn dẫn dắt sang nạp tiền hoặc đánh cắp dữ liệu. Tốt nhất nên dừng ngay từ đầu.',
+      },
+    ],
+    keyTakeaway: 'Nếu công việc quá nhẹ nhàng nhưng thu nhập cao bất thường, hãy luôn đặt câu hỏi: "Họ lấy lợi nhuận từ đâu để trả cho mình?"',
+    verifySteps: [
+      'Đối chiếu mức thu nhập thực tế của công việc bán thời gian hợp pháp.',
+      'Đọc cảnh báo lừa đảo "CTV chốt đơn / làm nhiệm vụ online" của cơ quan công an.',
+    ],
+  },
+  {
+    id: 'sc-10-nuoc-uong-cong-truong',
+    category: 'Sức khỏe',
+    title: 'Bài viết gây sốc về chất độc trong đồ uống đóng chai',
+    channel: 'Bài đăng chia sẻ lại qua nhiều trang',
+    situation:
+      'Một bài viết lan truyền danh sách 5 loại đồ uống quen thuộc với học sinh bị cho là "chứa chất gây hại nghiêm trọng" nhưng không có tên cơ quan kiểm nghiệm hay ngày ra thông báo.',
+    quotedPost: 'Phụ huynh mau cấm con uống 5 loại nước này trước khi quá muộn! Chia sẻ để cứu lấy thế hệ trẻ!',
+    choices: [
+      {
+        id: 'c1',
+        label: 'Chia sẻ ngay về trang cá nhân vì "thà tin nhầm còn hơn bỏ sót"',
+        outcomeType: 'risky',
+        outcomeTitle: 'Vô tình lan truyền thông tin chưa được kiểm chứng',
+        feedback: 'Tâm lý "thà tin nhầm còn hơn bỏ sót" chính là nguyên nhân khiến tin đồn về thực phẩm lan nhanh nhất trên mạng.',
+      },
+      {
+        id: 'c2',
+        label: 'Tìm kiếm thông báo chính thức của Cục An toàn thực phẩm (Bộ Y tế) để xác minh',
+        outcomeType: 'best',
+        outcomeTitle: 'Kiểm chứng khách quan dựa trên bằng chứng khoa học',
+        feedback: 'Nếu sản phẩm thực sự vi phạm an toàn thực phẩm, cơ quan chức năng sẽ công bố công khai số lô, ngày sản xuất và hướng dẫn xử lý rõ ràng.',
+      },
+      {
+        id: 'c3',
+        label: 'Bỏ qua hoàn toàn mọi cảnh báo sức khỏe trên mạng',
+        outcomeType: 'partial',
+        outcomeTitle: 'Thiếu cân bằng — nên học cách lọc nguồn thay vì bỏ qua hết',
+        feedback: 'Vẫn có những cảnh báo thật hữu ích nếu đến từ Bộ Y tế hoặc báo chí chính thống.',
+      },
+    ],
+    keyTakeaway: 'Thông báo thu hồi thực phẩm thật luôn nêu rõ tên cơ quan kiểm định, ngày ban hành và số lô sản phẩm cụ thể.',
+    verifySteps: [
+      'Tìm trên vfa.gov.vn (Cục An toàn thực phẩm) hoặc moh.gov.vn.',
+      'Kiểm tra xem bài viết có phải là tin đồn cũ lặp lại theo chu kỳ không.',
+    ],
+  },
+];

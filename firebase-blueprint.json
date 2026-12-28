@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Hồ sơ người học",
+      "description": "Thông tin học tập cơ bản của học sinh sử dụng ThinkSmart",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": ["10", "11", "12", "khac"]
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "displayName", "gradeLevel", "schoolName", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "Lần luyện tập tư duy phản biện",
+      "description": "Kết quả một bài kiểm tra luyện tập của học sinh",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["quick", "full", "topic"]
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "percentage": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "topicBreakdown": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "mode", "topic", "score", "totalQuestions", "percentage", "durationSeconds", "topicBreakdown", "createdAt"]
+    },
+    "NewsCheckAttempt": {
+      "title": "Lần thực hành kiểm tra tin",
+      "description": "Kết quả phân loại tin thật, tin giả hoặc chưa đủ căn cứ",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "caseId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "selectedVerdict": {
+          "type": "string",
+          "enum": ["true", "fake", "unverified"]
+        },
+        "correctVerdict": {
+          "type": "string",
+          "enum": ["true", "fake", "unverified"]
+        },
+        "isCorrect": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "caseId", "selectedVerdict", "correctVerdict", "isCorrect", "createdAt"]
+    },
+    "AiAnalysis": {
+      "title": "Lịch sử phân tích AI",
+      "description": "Bản lưu kết quả phân tích bài đăng bằng Gemini API",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "contentPreview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "sourceInput": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "verdictCode": {
+          "type": "string",
+          "enum": ["likely_reliable", "needs_verification", "high_risk_misleading"]
+        },
+        "verdictLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "analysisPayload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "contentPreview", "sourceInput", "verdictCode", "verdictLabel", "summary", "analysisPayload", "createdAt"]
+    },
+    "SurveyResponse": {
+      "title": "Phiếu khảo sát KHKT",
+      "description": "Phản hồi khảo sát nhận thức học sinh THPT về tin giả",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": ["10", "11", "12"]
+        },
+        "dailySocialHours": {
+          "type": "string",
+          "enum": ["under_1h", "1_to_3h", "3_to_5h", "over_5h"]
+        },
+        "checkFrequency": {
+          "type": "string",
+          "enum": ["always", "often", "sometimes", "rarely", "never"]
+        },
+        "confidenceLevel": {
+          "type": "integer"
+        },
+        "encounteredFakeNews": {
+          "type": "string",
+          "enum": ["yes", "unsure", "no"]
+        },
+        "sharedBeforeChecking": {
+          "type": "string",
+          "enum": ["never", "once_twice", "sometimes", "frequently"]
+        },
+        "platforms": {
+          "type": "array"
+        },
+        "habits": {
+          "type": "array"
+        },
+        "biggestChallenge": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "suggestions": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "gradeLevel",
+        "dailySocialHours",
+        "checkFrequency",
+        "confidenceLevel",
+        "encounteredFakeNews",
+        "sharedBeforeChecking",
+        "platforms",
+        "habits",
+        "biggestChallenge",
+        "suggestions",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Hồ sơ cá nhân của người học (chỉ chủ sở hữu truy cập)"
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Kết quả các bài luyện tập tư duy phản biện của người học"
+    },
+    "/newsCheckAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/NewsCheckAttempt" },
+      "description": "Lịch sử thực hành phân loại tin thật/giả/chưa đủ căn cứ"
+    },
+    "/aiAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/AiAnalysis" },
+      "description": "Lịch sử phân tích bài đăng bằng Gemini AI"
+    },
+    "/surveyResponses/{responseId}": {
+      "schema": { "$ref": "#/entities/SurveyResponse" },
+      "description": "Phiếu khảo sát nhận thức học sinh phục vụ nghiên cứu KHKT"
+    }
+  }
+}

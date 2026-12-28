@@ -1,0 +1,6 @@
+{
+  "name": "ThinkSmart — Rèn luyện tư duy phản biện cho học sinh THPT",
+  "description": "Nền tảng rèn luyện tư duy phản biện và nhận diện tin giả dành cho học sinh THPT Việt Nam, tích hợp công cụ phân tích nội dung tin, kho tình huống thực tế, 25 câu hỏi luyện tập, thống kê tiến bộ và khảo sát nghiên cứu KHKT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
